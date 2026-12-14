@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arnold Rivaldo — Personal Website</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            sky: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-b from-sky-100 via-slate-50 to-sky-50 text-slate-900 font-sans antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- Toast Notification untuk umpan balik interaktif -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-sky-400/30 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+      <span id="toast-message">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- Header Navigasi -->
+  <header class="sticky top-0 z-40 bg-sky-50/85 backdrop-blur-md border-b border-sky-200/70">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-1">
+        Arnold<span class="text-sky-500">.</span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#tentang" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors">Tentang</a>
+        <a href="#portofolio" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors">Fokus & Portofolio</a>
+        <a href="#kontak" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-white border border-sky-200 text-slate-700 hover:text-sky-600 hover:border-sky-400 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-sky-200 px-5 py-4 space-y-2">
+      <a href="#tentang" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition">Tentang</a>
+      <a href="#portofolio" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition">Fokus & Portofolio</a>
+      <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-600 transition">Kontak</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 sm:px-8">
+
+    <!-- Hero Section -->
+    <section id="tentang" class="py-14 sm:py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Kolom Kiri: Teks & Tombol Aksi -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <!-- Badge Status -->
+        <div class="inline-flex items-center gap-2.5 bg-white border border-sky-200 text-sky-700 font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-6 shadow-sm shadow-sky-500/10">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
+          </span>
+          Terbuka untuk Riset & Kolaborasi Digital
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-5">
+          Halo, saya <span class="bg-gradient-to-r from-sky-600 to-sky-400 bg-clip-text text-transparent">Arnold Rivaldo</span>.
+        </h1>
+
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+          Mahasiswa Manajemen Strategik & kreator konten digital. Saya berfokus pada analisis strategi bisnis, pemasaran digital kreatif, serta pengolahan data untuk pengambilan keputusan yang berdampak.
+        </p>
+
+        <!-- Tombol Aksi -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+          <a href="#portofolio" class="px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-sky-500/30 hover:-translate-y-0.5 transition-all">
+            Lihat Fokus & Portofolio
+          </a>
+          <a href="#kontak" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-sky-50 text-slate-800 hover:text-sky-700 border border-sky-200 hover:border-sky-400 font-semibold text-sm sm:text-base hover:-translate-y-0.5 transition-all">
+            Hubungi Saya
+          </a>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Kartu Profil -->
+      <div class="lg:col-span-5">
+        <div class="bg-white border border-sky-200/90 rounded-3xl p-7 sm:p-8 text-center shadow-xl shadow-sky-500/10 hover:border-sky-400 transition-all duration-300">
+          <!-- Avatar Inisial AR -->
+          <div class="w-28 h-28 mx-auto mb-5 rounded-full bg-gradient-to-br from-sky-300 via-sky-500 to-sky-600 flex items-center justify-center text-white text-3xl font-extrabold tracking-tight border-4 border-white shadow-lg shadow-sky-500/25">
+            AR
+          </div>
+
+          <h2 class="text-xl font-bold text-slate-900 mb-1">Arnold Rivaldo</h2>
+          <p class="text-sm font-semibold text-sky-600 mb-5">
+            Mahasiswa Manajemen Strategik & Kreator Konten Digital
+          </p>
+
+          <!-- Tag Keahlian Interaktif -->
+          <div class="flex flex-wrap justify-center gap-2 pt-4 border-t border-sky-100">
+            <button type="button" onclick="filterPortfolio('Manajemen Strategik')" class="skill-tag px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-500 text-sky-700 hover:text-white text-xs font-semibold transition-colors cursor-pointer">
+              Manajemen Strategik
+            </button>
+            <button type="button" onclick="filterPortfolio('Analisis Bisnis')" class="skill-tag px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-500 text-sky-700 hover:text-white text-xs font-semibold transition-colors cursor-pointer">
+              Analisis Bisnis
+            </button>
+            <button type="button" onclick="filterPortfolio('Konten Kreatif')" class="skill-tag px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-500 text-sky-700 hover:text-white text-xs font-semibold transition-colors cursor-pointer">
+              Konten Kreatif
+            </button>
+            <button type="button" onclick="filterPortfolio('Digital Marketing')" class="skill-tag px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-500 text-sky-700 hover:text-white text-xs font-semibold transition-colors cursor-pointer">
+              Digital Marketing
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Fokus & Portofolio -->
+    <section id="portofolio" class="py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Bidang Keahlian</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">Fokus & Portofolio</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">
+            Tiga pilar utama riset, kreasi konten, dan analisis yang sedang saya tekuni.
+          </p>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500 text-white shadow-sm transition cursor-pointer">
+            Semua (3)
+          </button>
+          <button type="button" data-filter="strategi" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-sky-200 hover:border-sky-400 transition cursor-pointer">
+            Strategi
+          </button>
+          <button type="button" data-filter="konten" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-sky-200 hover:border-sky-400 transition cursor-pointer">
+            Konten
+          </button>
+          <button type="button" data-filter="data" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-sky-200 hover:border-sky-400 transition cursor-pointer">
+            Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid 3 Kartu Portofolio -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Kartu 1 -->
+        <article data-category="strategi" class="portfolio-card group bg-white border border-sky-200/90 hover:border-sky-400 rounded-3xl p-6 sm:p-7 shadow-lg shadow-sky-500/5 hover:shadow-xl hover:shadow-sky-500/15 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 group-hover:bg-sky-500 text-sky-600 group-hover:text-white flex items-center justify-center font-extrabold text-base transition-colors">
+                01
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">
+                Manajemen Strategik
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2.5 group-hover:text-sky-600 transition-colors">
+              Riset Manajemen Strategik
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              Menganalisis keunggulan bersaing bisnis kuliner dan ritel menggunakan pendekatan SWOT, matriks IE, serta pemetaan perilaku konsumen.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sky-100 flex items-center justify-between text-xs font-semibold text-sky-600">
+            <span>Analisis Bisnis & Kompetitor</span>
+            <button type="button" onclick="openDetailModal('Riset Manajemen Strategik', 'Fokus pada perumusan strategi pertumbuhan bisnis, evaluasi faktor internal-eksternal (IFE/EFE), matriks SWOT, serta studi kelayakan daya saing usaha di pasar lokal.')" class="hover:underline cursor-pointer">
+              Detail &rarr;
+            </button>
+          </div>
+        </article>
+
+        <!-- Kartu 2 -->
+        <article data-category="konten" class="portfolio-card group bg-white border border-sky-200/90 hover:border-sky-400 rounded-3xl p-6 sm:p-7 shadow-lg shadow-sky-500/5 hover:shadow-xl hover:shadow-sky-500/15 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 group-hover:bg-sky-500 text-sky-600 group-hover:text-white flex items-center justify-center font-extrabold text-base transition-colors">
+                02
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">
+                Digital Marketing
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2.5 group-hover:text-sky-600 transition-colors">
+              Konten & Affiliate Marketing
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              Merancang copywriting persuasif, skrip video pendek, dan strategi promosi produk yang konversi-sentris di TikTok, Shopee, dan Threads.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sky-100 flex items-center justify-between text-xs font-semibold text-sky-600">
+            <span>Konten Kreatif & Konversi</span>
+            <button type="button" onclick="openDetailModal('Konten & Affiliate Marketing', 'Pengembangan konsep konten edukasi dan ulasan produk berbasis storytelling, optimasi hook 3 detik pertama, serta distribusi multi-kanal untuk meningkatkan klik dan konversi afiliasi.')" class="hover:underline cursor-pointer">
+              Detail &rarr;
+            </button>
+          </div>
+        </article>
+
+        <!-- Kartu 3 -->
+        <article data-category="data" class="portfolio-card group bg-white border border-sky-200/90 hover:border-sky-400 rounded-3xl p-6 sm:p-7 shadow-lg shadow-sky-500/5 hover:shadow-xl hover:shadow-sky-500/15 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 group-hover:bg-sky-500 text-sky-600 group-hover:text-white flex items-center justify-center font-extrabold text-base transition-colors">
+                03
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">
+                Analitik Data
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2.5 group-hover:text-sky-600 transition-colors">
+              Analisis Data & Statistik Bisnis
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+              Mengolah data survei pelanggan, pengujian hipotesis statistik, dan visualisasi dasbor untuk mendukung keputusan manajerial yang akurat.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sky-100 flex items-center justify-between text-xs font-semibold text-sky-600">
+            <span>Riset Kuantitatif & Dasbor</span>
+            <button type="button" onclick="openDetailModal('Analisis Data & Statistik Bisnis', 'Pengolahan data kuesioner responden, uji validitas dan reliabilitas, analisis regresi, serta penyajian ringkasan metrik bisnis yang mudah dipahami pengambil keputusan.')" class="hover:underline cursor-pointer">
+              Detail &rarr;
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bagian Kontak Kolaborasi -->
+    <section id="kontak" class="py-12 sm:py-16">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-500 via-sky-500 to-sky-400 p-8 sm:p-12 text-white shadow-2xl shadow-sky-500/30">
+        <!-- Dekorasi Latar -->
+        <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-16 w-64 h-64 rounded-full bg-sky-300/20 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold tracking-wide mb-4">
+              Kontak & Kolaborasi
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+              Mari Terhubung & Berkolaborasi
+            </h2>
+            <p class="text-sky-50 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Terbuka untuk diskusi riset manajemen strategik, proyek analisis bisnis, kerja sama konten digital, atau sekadar bertukar wawasan.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
+            <a href="mailto:arnoldrivaldo@example.com" class="w-full px-6 py-3.5 rounded-2xl bg-white hover:bg-sky-50 text-sky-700 font-bold text-sm sm:text-base text-center shadow-md hover:-translate-y-0.5 transition-all">
+              Kirim Email Sekarang
+            </a>
+            <button type="button" onclick="copyEmail()" class="w-full px-6 py-3.5 rounded-2xl bg-sky-600/60 hover:bg-sky-700/70 border border-white/30 text-white font-semibold text-sm sm:text-base text-center hover:-translate-y-0.5 transition-all cursor-pointer">
+              Salin Alamat Email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-sky-200/70 bg-white/60 mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <p>&copy; 2026 <strong class="font-semibold text-slate-700">Arnold Rivaldo</strong>. Seluruh hak cipta dilindungi.</p>
+      <div class="flex items-center gap-6 font-medium">
+        <a href="#tentang" class="hover:text-sky-600 transition-colors">Tentang</a>
+        <a href="#portofolio" class="hover:text-sky-600 transition-colors">Portofolio</a>
+        <a href="#kontak" class="hover:text-sky-600 transition-colors">Kontak</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Portofolio -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white border border-sky-200 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl transform transition-all">
+      <div class="flex items-center justify-between mb-4">
+        <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">Ringkasan Fokus</span>
+        <button type="button" onclick="closeDetailModal()" aria-label="Tutup Modal" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <h3 id="modal-title" class="text-xl font-extrabold text-slate-900 mb-3">Judul Proyek</h3>
+      <p id="modal-desc" class="text-slate-600 text-sm leading-relaxed mb-6">Deskripsi detail proyek.</p>
+      <div class="flex gap-3">
+        <a href="#kontak" onclick="closeDetailModal()" class="flex-1 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-sm text-center transition">
+          Diskusikan Topik Ini
+        </a>
+        <button type="button" onclick="closeDetailModal()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Interaktivitas -->
+  <script>
+    // Toggle Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Notifikasi Toast
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // Salin Email ke Clipboard
+    function copyEmail() {
+      const email = 'arnoldrivaldo@example.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email arnoldrivaldo@example.com berhasil disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin email, silakan klik Kirim Email.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Filter Kartu Portofolio
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-sky-500', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'text-slate-600', 'border', 'border-sky-200');
+        });
+        btn.classList.add('bg-sky-500', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-sky-200');
+
+        portfolioCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Klik Tag Keahlian di Kartu Profil
+    function filterPortfolio(skillName) {
+      const section = document.getElementById('portofolio');
+      section.scrollIntoView({ behavior: 'smooth' });
+      showToast('Menampilkan fokus terkait: ' + skillName);
+    }
+
+    // Modal Detail Portofolio
+    const detailModal = document.getElementById('detail-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+
+    function openDetailModal(title, desc) {
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+    }
+
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) {
+        closeDetailModal();
+      }
+    });
+  </script>
+</body>
+</html>
